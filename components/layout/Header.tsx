@@ -21,8 +21,10 @@ const NavLink = memo(function NavLink({
     <motion.div className="relative" whileHover="hover" initial="rest" animate="rest">
       <Link
         href={href as '/about'}
-        className={`text-sm transition-colors duration-200 ${
-          isActive ? 'text-fg' : 'text-fg-muted hover:text-fg'
+        className={`transition-all duration-200 ${
+          isActive
+            ? 'text-[15px] font-medium text-fg'
+            : 'text-sm text-fg-muted hover:text-fg'
         }`}
       >
         {children}
@@ -53,7 +55,6 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [scrollActiveHref, setScrollActiveHref] = useState<string | null>(null);
-  const observerRef = useRef<IntersectionObserver | null>(null);
 
   const { scrollYProgress } = useScroll();
   useMotionValueEvent(scrollYProgress, 'change', (v) => setScrolled(v > 0.005));
@@ -67,30 +68,25 @@ export function Header() {
       setScrollActiveHref(null);
       return;
     }
-    observerRef.current?.disconnect();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setScrollActiveHref(visible[0].target.getAttribute('data-nav'));
-        } else {
-          const allSections = Array.from(document.querySelectorAll('[data-nav]'));
-          const anyVisible = allSections.some((s) => {
-            const rect = s.getBoundingClientRect();
-            return rect.top < window.innerHeight && rect.bottom > 0;
-          });
-          if (!anyVisible) setScrollActiveHref(null);
-        }
-      },
-      { rootMargin: '-30% 0px -30% 0px', threshold: [0, 0.25, 0.5] },
-    );
-    observerRef.current = observer;
-    const t = setTimeout(() => {
-      document.querySelectorAll('[data-nav]').forEach((el) => observer.observe(el));
-    }, 100);
-    return () => { clearTimeout(t); observer.disconnect(); };
+    // Use scroll position to find the section whose center is closest to the viewport center —
+    // more stable than IntersectionObserver which fires on every threshold crossing
+    const update = () => {
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-nav]'));
+      const mid = window.innerHeight / 2;
+      let best: HTMLElement | null = null;
+      let bestDist = Infinity;
+      sections.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.85 || r.bottom < window.innerHeight * 0.15) return;
+        const dist = Math.abs(r.top + r.height / 2 - mid);
+        if (dist < bestDist) { bestDist = dist; best = s; }
+      });
+      setScrollActiveHref(best ? (best as HTMLElement).getAttribute('data-nav') : null);
+    };
+    const onScroll = () => requestAnimationFrame(update);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const t = setTimeout(update, 50);
+    return () => { clearTimeout(t); window.removeEventListener('scroll', onScroll); };
   }, [isHomePage]);
 
   const links = [
@@ -157,8 +153,10 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className={`relative whitespace-nowrap pb-1 transition-colors duration-200 ${
-                isLinkActive(link.href) ? 'text-fg' : 'text-fg-muted hover:text-fg'
+              className={`relative whitespace-nowrap pb-1 transition-all duration-200 ${
+                isLinkActive(link.href)
+                  ? 'text-[15px] font-medium text-fg'
+                  : 'text-sm text-fg-muted hover:text-fg'
               }`}
             >
               {link.label}

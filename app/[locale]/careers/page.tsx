@@ -6,6 +6,8 @@ import {
   motion,
   useScroll,
   useTransform,
+  useMotionValue,
+  useMotionValueEvent,
   type MotionValue,
 } from 'framer-motion';
 import { Container } from '@/components/ui/Container';
@@ -25,37 +27,80 @@ function TraitItem({
   index,
   totalTraits,
   scrollYProgress,
+  scrollDirRef,
 }: {
   trait: string;
   index: number;
   totalTraits: number;
   scrollYProgress: MotionValue<number>;
+  scrollDirRef: React.MutableRefObject<'down' | 'up'>;
 }) {
   const n = totalTraits;
   const segStart = index / n;
   const segEnd = (index + 1) / n;
-  const ov = 0.015; // very narrow transition → clean snap between traits
-
-  // Keep all offsets strictly within [0, 1] for WAAPI compatibility
   const isFirst = index === 0;
   const isLast = index === n - 1;
+  const OV = 0.015; // per-side transition window
+  const SLIDE = 44;
 
-  const opacityIn = isFirst
-    ? ([0, segEnd - ov, segEnd] as number[])
-    : ([segStart, segStart + ov, segEnd - ov, segEnd] as number[]);
-  const opacityOut = isFirst
-    ? [1, 1, isLast ? 1 : 0]
-    : [0, 1, 1, isLast ? 1 : 0];
+  // Function-based transforms: each trait's own segment, no shared keyframes → no WAAPI conflict
+  const smoothOpacity = useTransform(scrollYProgress, (p) => {
+    if (isFirst && isLast) return 1;
+    if (isFirst) {
+      if (p <= segEnd - OV) return 1;
+      if (p <= segEnd) return (segEnd - p) / OV;
+      return 0;
+    }
+    if (isLast) {
+      if (p < segStart) return 0;
+      if (p < segStart + OV) return (p - segStart) / OV;
+      return 1;
+    }
+    if (p < segStart) return 0;
+    if (p < segStart + OV) return (p - segStart) / OV;
+    if (p <= segEnd - OV) return 1;
+    if (p <= segEnd) return (segEnd - p) / OV;
+    return 0;
+  });
 
-  const yIn = isFirst
-    ? ([0, segEnd - ov, segEnd] as number[])
-    : ([segStart, segStart + ov, segEnd - ov, segEnd] as number[]);
-  const yOut = isFirst
-    ? [0, 0, isLast ? 0 : -56]
-    : [56, 0, 0, isLast ? 0 : -56];
+  const smoothY = useTransform(scrollYProgress, (p) => {
+    if (isFirst && isLast) return 0;
+    if (isFirst) {
+      if (p <= segEnd - OV) return 0;
+      if (p <= segEnd) return -SLIDE * (1 - (segEnd - p) / OV);
+      return -SLIDE;
+    }
+    if (isLast) {
+      if (p < segStart) return SLIDE;
+      if (p < segStart + OV) return SLIDE * (1 - (p - segStart) / OV);
+      return 0;
+    }
+    if (p < segStart) return SLIDE;
+    if (p < segStart + OV) return SLIDE * (1 - (p - segStart) / OV);
+    if (p <= segEnd - OV) return 0;
+    if (p <= segEnd) return -SLIDE * (1 - (segEnd - p) / OV);
+    return -SLIDE;
+  });
 
-  const opacity = useTransform(scrollYProgress, opacityIn, opacityOut);
-  const y = useTransform(scrollYProgress, yIn, yOut);
+  // Actual rendered values — overridden when scrolling up (instant snap, no reverse animation)
+  const opacity = useMotionValue(isFirst ? 1 : 0);
+  const y = useMotionValue(0);
+
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    if (scrollDirRef.current === 'down') {
+      opacity.set(smoothOpacity.get());
+      y.set(smoothY.get());
+    } else {
+      // Scroll up: instant snap to correct state, no y movement
+      const active = isFirst
+        ? p < segEnd
+        : isLast
+        ? p >= segStart
+        : p >= segStart && p < segEnd;
+      opacity.set(active ? 1 : 0);
+      y.set(0);
+    }
+  });
 
   return (
     <motion.div
@@ -76,33 +121,50 @@ function DotIndicator({
   index,
   totalTraits,
   scrollYProgress,
+  scrollDirRef,
 }: {
   index: number;
   totalTraits: number;
   scrollYProgress: MotionValue<number>;
+  scrollDirRef: React.MutableRefObject<'down' | 'up'>;
 }) {
   const n = totalTraits;
   const segStart = index / n;
   const segEnd = (index + 1) / n;
-  const ov = 0.02;
-
   const isFirst = index === 0;
   const isLast = index === n - 1;
+  const OV = 0.02;
 
-  const keyIn = isFirst
-    ? ([0, segEnd - ov, segEnd] as number[])
-    : ([segStart, segStart + ov, segEnd - ov, segEnd] as number[]);
+  const smoothHeight = useTransform(scrollYProgress, (p) => {
+    const active = isFirst ? p < segEnd : isLast ? p >= segStart : p >= segStart && p < segEnd;
+    if (!active) return 6;
+    if (isFirst) {
+      if (p <= segEnd - OV) return 28;
+      return 28 - 22 * (1 - (segEnd - p) / OV);
+    }
+    if (p < segStart + OV) return 6 + 22 * ((p - segStart) / OV);
+    if (isLast || p <= segEnd - OV) return 28;
+    return 28 - 22 * (1 - (segEnd - p) / OV);
+  });
 
-  const heightOut = isFirst
-    ? [28, 28, isLast ? 28 : 6]
-    : [6, 28, 28, isLast ? 28 : 6];
+  const smoothDotOpacity = useTransform(scrollYProgress, (p) => {
+    const active = isFirst ? p < segEnd : isLast ? p >= segStart : p >= segStart && p < segEnd;
+    return active ? 1 : 0.2;
+  });
 
-  const opOut = isFirst
-    ? [1, 1, isLast ? 1 : 0.2]
-    : [0.2, 1, 1, isLast ? 1 : 0.2];
+  const height = useMotionValue(isFirst ? 28 : 6);
+  const dotOpacity = useMotionValue(isFirst ? 1 : 0.2);
 
-  const height = useTransform(scrollYProgress, keyIn, heightOut);
-  const dotOpacity = useTransform(scrollYProgress, keyIn, opOut);
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    if (scrollDirRef.current === 'down') {
+      height.set(smoothHeight.get());
+      dotOpacity.set(smoothDotOpacity.get());
+    } else {
+      const active = isFirst ? p < segEnd : isLast ? p >= segStart : p >= segStart && p < segEnd;
+      height.set(active ? 28 : 6);
+      dotOpacity.set(active ? 1 : 0.2);
+    }
+  });
 
   return (
     <motion.div
@@ -126,6 +188,14 @@ function IdealTraitsSection({
     offset: ['start start', 'end end'],
   });
 
+  // Track scroll direction so children can skip reverse animations
+  const scrollDirRef = useRef<'down' | 'up'>('down');
+  const prevProgressRef = useRef(0);
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    scrollDirRef.current = v >= prevProgressRef.current ? 'down' : 'up';
+    prevProgressRef.current = v;
+  });
+
   return (
     <div ref={containerRef} style={{ height: `${n * 100}vh` }}>
       <div className="sticky top-0 h-screen overflow-hidden">
@@ -141,6 +211,7 @@ function IdealTraitsSection({
                   index={i}
                   totalTraits={n}
                   scrollYProgress={scrollYProgress}
+                  scrollDirRef={scrollDirRef}
                 />
               ))}
             </div>
@@ -169,6 +240,7 @@ function IdealTraitsSection({
               index={i}
               totalTraits={n}
               scrollYProgress={scrollYProgress}
+              scrollDirRef={scrollDirRef}
             />
           ))}
         </div>
