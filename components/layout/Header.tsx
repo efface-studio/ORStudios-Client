@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, memo } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { motion, useScroll, useMotionValueEvent, LayoutGroup } from 'framer-motion';
@@ -8,7 +8,7 @@ import { Link } from '@/i18n/routing';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { Container } from '@/components/ui/Container';
 
-function NavLink({
+const NavLink = memo(function NavLink({
   href,
   children,
   isActive,
@@ -45,7 +45,7 @@ function NavLink({
       )}
     </motion.div>
   );
-}
+});
 
 export function Header() {
   const tNav = useTranslations('nav');
@@ -116,8 +116,8 @@ export function Header() {
         style={{
           background:
             'linear-gradient(to bottom, rgba(10,10,11,0.92) 0%, rgba(10,10,11,0.72) 55%, transparent 100%)',
-          backdropFilter: scrolled ? 'blur(14px)' : undefined,
-          WebkitBackdropFilter: scrolled ? 'blur(14px)' : undefined,
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
         }}
       />
 
