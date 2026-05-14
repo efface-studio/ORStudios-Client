@@ -1,0 +1,143 @@
+{
+  "site": {
+    "name": "One Room Studio",
+    "tagline": "Worlds born in a small room",
+    "description": "One Room Studio is an indie game studio crafting games that linger in the player's memory."
+  },
+  "nav": {
+    "about": "About",
+    "games": "Games",
+    "news": "News",
+    "careers": "Careers",
+    "contact": "Contact"
+  },
+  "common": {
+    "viewAll": "View all",
+    "viewMore": "Learn more",
+    "readMore": "Read more",
+    "backToList": "Back to list",
+    "comingSoon": "Coming soon",
+    "inDevelopment": "In development",
+    "released": "Released"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "ONE ROOM STUDIO",
+      "title": "Worlds, born\nin a small room.",
+      "subtitle": "We believe the smallest space holds the deepest stories. We make games for that one specific player.",
+      "ctaPrimary": "See our games",
+      "ctaSecondary": "About the studio"
+    },
+    "about": {
+      "eyebrow": "ABOUT",
+      "title": "We are a small team.",
+      "body": "One Room Studio began in a Seoul apartment in 2024. Small headcount, clear taste, and stubborn opinions about the games we want to make.",
+      "cta": "Learn more"
+    },
+    "games": {
+      "eyebrow": "GAMES",
+      "title": "What we're making."
+    },
+    "news": {
+      "eyebrow": "NEWS",
+      "title": "Latest updates."
+    },
+    "cta": {
+      "title": "Work with us, or just say hi.",
+      "body": "Publishing, collaboration, and general inquiries are always welcome.",
+      "button": "Get in touch"
+    }
+  },
+  "about": {
+    "title": "About",
+    "lead": "Density over scale.",
+    "bizTitle": "Company Info",
+    "mission": {
+      "title": "Mission",
+      "body": "Build games that earn a small but solid place in a player's daily life."
+    },
+    "vision": {
+      "title": "Vision",
+      "body": "Ship one game per year that someone will still want to launch a decade later."
+    },
+    "values": {
+      "title": "Values",
+      "items": [
+        "Games with a point of view",
+        "Honest devlogs",
+        "A team that can keep going"
+      ]
+    }
+  },
+  "games": {
+    "title": "Games",
+    "lead": "Released titles and current projects, all in one place.",
+    "filterAll": "All",
+    "filterReleased": "Released",
+    "filterInDevelopment": "In development",
+    "filterAnnounced": "Announced",
+    "detail": {
+      "platforms": "Platforms",
+      "releaseDate": "Release date",
+      "status": "Status",
+      "stores": "Stores",
+      "gallery": "Gallery"
+    }
+  },
+  "news": {
+    "title": "News",
+    "lead": "Studio updates, devlogs, and press releases."
+  },
+  "careers": {
+    "title": "We're looking for people to build with",
+    "lead": "Even if there's no role for you yet — we want people who know what they want to make.",
+    "idealEyebrow": "Who We Look For",
+    "idealTitle": "The kind of teammate we want",
+    "idealTraits": {
+      "1": "Someone who communicates openly and asks questions without hesitation",
+      "2": "Someone who digs into problems and thinks through solutions with the team",
+      "3": "Someone who takes ownership of their work and sees goals through to the end",
+      "4": "Someone who puts the team first and knows how to collaborate"
+    },
+    "openPositions": "Open positions",
+    "noOpenings": "No open positions right now. General applications are always welcome.",
+    "generalApply": "General application",
+    "generalApplyBody": "Send us your portfolio at careers@orstudio.kr — open positions or not."
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "For business, publishing, or press inquiries, reach out below.",
+    "business": "Business",
+    "press": "Press / Media",
+    "general": "General",
+    "follow": "Find us on social",
+    "form": {
+      "heading": "Send us a message",
+      "name": "Name",
+      "namePlaceholder": "Jane Smith",
+      "email": "Email",
+      "emailPlaceholder": "your@email.com",
+      "category": "Category",
+      "categoryOptions": {
+        "business": "Business",
+        "press": "Press / Media",
+        "careers": "Careers",
+        "general": "General"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Tell us what's on your mind.",
+      "submit": "Send message",
+      "submitting": "Sending...",
+      "successTitle": "Message sent.",
+      "successBody": "We'll get back to you as soon as we can.",
+      "errorTitle": "Something went wrong.",
+      "errorBody": "Please try again or email us directly.",
+      "required": "This field is required.",
+      "invalidEmail": "Please enter a valid email address."
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "address": "Seoul, Republic of Korea"
+  }
+}

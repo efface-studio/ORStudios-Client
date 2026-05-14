@@ -1,0 +1,143 @@
+{
+  "site": {
+    "name": "원룸스튜디오",
+    "tagline": "작은 방에서 시작된 큰 세계",
+    "description": "원룸스튜디오는 플레이어의 마음에 오래 남는 게임을 만드는 인디 게임 스튜디오입니다."
+  },
+  "nav": {
+    "about": "회사 소개",
+    "games": "게임",
+    "news": "소식",
+    "careers": "채용",
+    "contact": "문의"
+  },
+  "common": {
+    "viewAll": "전체 보기",
+    "viewMore": "더 알아보기",
+    "readMore": "자세히 보기",
+    "backToList": "목록으로",
+    "comingSoon": "출시 예정",
+    "inDevelopment": "개발 중",
+    "released": "출시"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "ONE ROOM STUDIO",
+      "title": "작은 방에서\n시작된 세계.",
+      "subtitle": "우리는 한정된 공간이 가장 깊은 이야기를 만든다고 믿습니다. 단 한 사람의 플레이어를 위한 게임을 만듭니다.",
+      "ctaPrimary": "게임 보기",
+      "ctaSecondary": "스튜디오 소개"
+    },
+    "about": {
+      "eyebrow": "ABOUT",
+      "title": "우리는 작은 팀입니다.",
+      "body": "원룸스튜디오는 2024년 서울의 한 원룸에서 시작했습니다. 적은 인원, 또렷한 취향, 그리고 만들고 싶은 게임에 대한 고집이 우리를 움직입니다.",
+      "cta": "더 알아보기"
+    },
+    "games": {
+      "eyebrow": "GAMES",
+      "title": "지금 만들고 있는 것들."
+    },
+    "news": {
+      "eyebrow": "NEWS",
+      "title": "최근 소식."
+    },
+    "cta": {
+      "title": "함께 일하거나, 함께 이야기하거나.",
+      "body": "퍼블리싱·협업·문의는 언제든 환영합니다.",
+      "button": "연락하기"
+    }
+  },
+  "about": {
+    "title": "회사 소개",
+    "lead": "규모 대신 밀도로 승부합니다.",
+    "bizTitle": "사업자 정보",
+    "mission": {
+      "title": "Mission",
+      "body": "플레이어의 일상에 작지만 단단한 자리를 만드는 게임을 짓는다."
+    },
+    "vision": {
+      "title": "Vision",
+      "body": "10년 후에도 다시 켜고 싶은 게임을 한 해에 하나씩 출시한다."
+    },
+    "values": {
+      "title": "Values",
+      "items": [
+        "취향이 있는 게임",
+        "정직한 개발 일지",
+        "오래 일할 수 있는 팀"
+      ]
+    }
+  },
+  "games": {
+    "title": "게임",
+    "lead": "출시작과 개발 중인 프로젝트를 한자리에서 확인하세요.",
+    "filterAll": "전체",
+    "filterReleased": "출시",
+    "filterInDevelopment": "개발 중",
+    "filterAnnounced": "공개",
+    "detail": {
+      "platforms": "플랫폼",
+      "releaseDate": "출시일",
+      "status": "상태",
+      "stores": "스토어",
+      "gallery": "갤러리"
+    }
+  },
+  "news": {
+    "title": "소식",
+    "lead": "스튜디오의 새 소식, 개발 일지, 보도자료."
+  },
+  "careers": {
+    "title": "함께 만들 사람을 찾습니다",
+    "lead": "정해진 직군이 없어도 좋습니다. 만들고 싶은 것이 또렷한 사람을 찾습니다.",
+    "idealEyebrow": "인재상",
+    "idealTitle": "이런 동료를 찾고 있어요",
+    "idealTraits": {
+      "1": "커뮤니케이션을 어려워하지 않고 궁금한 점을 적극적으로 물어볼 줄 아는 분",
+      "2": "문제가 있을 때 해결책을 함께 고민할 수 있는 분",
+      "3": "일에 책임감을 가지고 목표를 달성하는 분",
+      "4": "나보다 팀원을 배려하며 협력할 줄 아는 분"
+    },
+    "openPositions": "채용 중인 포지션",
+    "noOpenings": "현재 공개 중인 포지션이 없습니다. 일반지원은 언제든 환영합니다.",
+    "generalApply": "일반 지원",
+    "generalApplyBody": "직군이 없더라도 포트폴리오와 함께 이메일을 주세요. careers@orstudio.kr"
+  },
+  "contact": {
+    "title": "문의하기",
+    "lead": "비즈니스 협업, 퍼블리싱, 보도 문의는 아래로 연락 주세요.",
+    "business": "사업 협업",
+    "press": "보도 / 미디어",
+    "general": "일반 문의",
+    "follow": "소셜에서 만나기",
+    "form": {
+      "heading": "직접 문의하기",
+      "name": "이름",
+      "namePlaceholder": "홍길동",
+      "email": "이메일",
+      "emailPlaceholder": "your@email.com",
+      "category": "문의 유형",
+      "categoryOptions": {
+        "business": "사업 협업",
+        "press": "보도 / 미디어",
+        "careers": "채용",
+        "general": "일반 문의"
+      },
+      "message": "내용",
+      "messagePlaceholder": "문의 내용을 자유롭게 적어주세요.",
+      "submit": "보내기",
+      "submitting": "전송 중...",
+      "successTitle": "메시지가 전달됐습니다.",
+      "successBody": "빠른 시일 내에 답변 드리겠습니다.",
+      "errorTitle": "전송에 실패했습니다.",
+      "errorBody": "잠시 후 다시 시도하거나 이메일로 직접 연락 주세요.",
+      "required": "필수 항목입니다.",
+      "invalidEmail": "올바른 이메일 형식이 아닙니다."
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "address": "서울특별시"
+  }
+}
