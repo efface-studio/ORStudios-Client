@@ -62,7 +62,7 @@ function TraitItem({
       style={{ opacity, y }}
       className="absolute inset-0 flex flex-col justify-center"
     >
-      <span className="font-display text-[96px] sm:text-[130px] font-bold leading-none text-accent/[0.08] select-none -ml-2">
+      <span className="font-display text-[72px] sm:text-[96px] lg:text-[130px] font-bold leading-none text-accent/[0.08] select-none -ml-2">
         0{index + 1}
       </span>
       <p className="mt-2 font-display text-2xl sm:text-3xl md:text-[40px] font-semibold tracking-tightest text-fg max-w-3xl leading-snug">
@@ -133,7 +133,7 @@ function IdealTraitsSection({
         <div className="absolute inset-0 flex items-center pt-16">
           <Container className="relative">
             {/* Trait display area */}
-            <div className="relative h-72 sm:h-64">
+            <div className="relative h-72 sm:h-64 overflow-hidden">
               {traits.map((trait, i) => (
                 <TraitItem
                   key={i}
