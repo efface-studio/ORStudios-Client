@@ -9,7 +9,7 @@ import { Container } from '@/components/ui/Container';
 import { ease, easeOut } from '@/lib/ease';
 
 // Deterministic pseudo-random particles — no hydration mismatch
-const PARTICLES = Array.from({ length: 65 }, (_, i) => ({
+const PARTICLES = Array.from({ length: 40 }, (_, i) => ({
   id: i,
   x: ((i * 137.508) % 100).toFixed(2),
   y: ((i * 97.123) % 100).toFixed(2),
@@ -69,13 +69,14 @@ export function Hero() {
           }}
         />
 
-        {/* Orbs */}
+        {/* Orbs — will-change so GPU composites the layer before animation starts */}
         <motion.div
           className="absolute right-[6%] top-[4%] h-[700px] w-[700px] rounded-full"
           style={{
             background:
               'radial-gradient(circle, rgba(229,255,61,0.15) 0%, transparent 70%)',
             filter: 'blur(60px)',
+            willChange: 'transform, opacity',
           }}
           animate={{ scale: [1, 1.13, 1], opacity: [0.65, 1, 0.65] }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
@@ -86,6 +87,7 @@ export function Hero() {
             background:
               'radial-gradient(circle, rgba(122,184,255,0.11) 0%, transparent 70%)',
             filter: 'blur(70px)',
+            willChange: 'transform, opacity',
           }}
           animate={{ scale: [1, 1.22, 1], opacity: [0.45, 0.85, 0.45] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
@@ -96,6 +98,7 @@ export function Hero() {
             background:
               'radial-gradient(circle, rgba(229,255,61,0.09) 0%, transparent 70%)',
             filter: 'blur(45px)',
+            willChange: 'transform, opacity',
           }}
           animate={{ scale: [1, 1.4, 1], opacity: [0.35, 0.75, 0.35] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}

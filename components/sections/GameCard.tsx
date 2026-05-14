@@ -65,11 +65,11 @@ export function GameCard({ game, index = 0 }: { game: Game; index?: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, margin: '-60px 0px' }}
       transition={{ duration: 0.65, delay: index * 0.1, ease }}
-      style={{ perspective: '1000px' }}
+      style={{ perspective: '1000px', willChange: 'transform, opacity' }}
     >
       <motion.div
         ref={cardRef}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        style={{ rotateX, rotateY, transformStyle: 'preserve-3d', willChange: 'transform' }}
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
