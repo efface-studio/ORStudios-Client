@@ -6,7 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { routing, type Locale } from '@/i18n/routing';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { CustomCursor } from '@/components/ui/CustomCursor';
+import { ClientCursor } from '@/components/ui/ClientCursor';
 import { siteConfig } from '@/lib/siteConfig';
 
 function isLocale(value: string): value is Locale {
@@ -66,7 +66,7 @@ export default async function LocaleLayout({
     <html lang={locale} className="bg-bg-base" style={{ cursor: 'none' }}>
       <body className="min-h-screen bg-bg-base text-fg" style={{ cursor: 'none' }}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <CustomCursor />
+          <ClientCursor />
           <Header />
           <main>{children}</main>
           <Footer />

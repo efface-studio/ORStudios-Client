@@ -13,6 +13,21 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Korean: prevent syllable-level line breaks and reduce label tracking */
+  html[lang='ko'] {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  html[lang='ko'] .eyebrow {
+    letter-spacing: 0.1em;
+  }
+
+  /* Reduce tracking on uppercase labels — 0.18-0.22em is designed for Latin, too wide for Korean */
+  html[lang='ko'] .uppercase {
+    letter-spacing: 0.08em;
+  }
+
   body {
     @apply font-body min-h-screen bg-bg-base text-fg;
     background-image: radial-gradient(
